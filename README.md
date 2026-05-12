@@ -32,5 +32,12 @@ Dự án được xây dựng với các công nghệ hiện đại, đảm bả
 * `Services/`: Lớp xử lý dữ liệu trung gian (NguoiDungService, BangLuongService...).
 * `Helper/` & `Converter/`: Các tiện ích hỗ trợ định dạng tiền tệ, chuyển đổi đường dẫn ảnh và xử lý UI.
 
+## 🖥️ Giao Diện Người Dùng
+<img width="605" height="402" alt="Home" src="https://github.com/user-attachments/assets/8cd3cce2-b6a7-41f6-89d1-29a6e223c814" />
+<img width="605" height="402" alt="StaffPage" src="https://github.com/user-attachments/assets/998a3355-1f45-45d3-b507-12b6d49c50c7" />
+<img width="376" height="311" alt="EditProfile" src="https://github.com/user-attachments/assets/6e4e1be3-ff50-44e6-bb9e-511c3f368edc" />
+<img width="605" height="404" alt="Payroll" src="https://github.com/user-attachments/assets/05c46603-906d-4985-80f2-a1e165b66396" />
+<img width="453" height="370" alt="UpdateSalary" src="https://github.com/user-attachments/assets/2f647c76-9b21-423c-a9ee-2be059ed58ca" />
+
 ---
 *Phát triển bởi haocopider*

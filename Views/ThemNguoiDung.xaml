@@ -1,0 +1,200 @@
+﻿<Window x:Class="QuanLyNhanSu.Views.ThemNguoiDung"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:QuanLyNhanSu.Views"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Thông tin người dùng" Height="500" Width="600"
+        ResizeMode="NoResize" WindowStyle="None" WindowStartupLocation="CenterScreen">
+
+    <Grid Background="#FAFAFA" Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Background="#623ed0" CornerRadius="0 50 0 30" Grid.Column="0">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="10">
+
+
+
+                <!-- Avatar -->
+                <Border Width="150" Height="150" 
+                Background="White" 
+                CornerRadius="100" 
+                Margin="0 -30 0 5"
+                Effect="{DynamicResource MaterialDesignElevation3}">
+                    <Ellipse>
+                        <Ellipse.Fill>
+                            <ImageBrush ImageSource="{Binding NguoiDungDangChon.HinhAnh}" Stretch="UniformToFill"/>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </Border>
+                <TextBlock Text="Ảnh đại diện" 
+                   FontSize="16" 
+                   FontWeight="Bold" 
+                   Foreground="White" 
+                   HorizontalAlignment="Center"
+                   Margin="0 5 0 10"/>
+                <!-- Nút chọn ảnh -->
+                <Button Content="📷 Chọn ảnh"
+                Command="{Binding ChonAnhCommand}"
+                Width="120"
+                Height="36"
+                HorizontalAlignment="Center"
+                FontWeight="SemiBold"
+                Background="#9575CD"
+                Foreground="White"
+                BorderThickness="0"
+                Cursor="Hand"
+                Margin="0 0 0 10"/>
+
+                <!-- Đường kẻ phân cách -->
+                <Separator Margin="20" Background="#d0bfff" Height="1"/>
+
+            </StackPanel>
+        </Border>
+
+        <!-- Form thông tin -->
+        <Grid Grid.Column="1" Background="#f9f9f9" >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="0 0 0 20">
+                <TextBlock Text="Chỉnh sửa thông tin"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Foreground="#4a148c"
+                   HorizontalAlignment="Center"
+                   Margin="0 0 0 5"/>
+                <Rectangle Height="2" Fill="#4a148c" HorizontalAlignment="Center" Width="200"/>
+            </StackPanel>
+
+            <!-- Nội dung -->
+            <Border Grid.Row="1"
+        Background="White"
+        CornerRadius="12"
+        Padding="20"
+        Effect="{DynamicResource MaterialDesignElevation2}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Họ tên -->
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="👤 Họ tên:" Margin="5" VerticalAlignment="Center" Foreground="#5E35B1"/>
+                    <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding NguoiDungDangChon.HoTen}" Margin="5"/>
+
+                    <!-- Email -->
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="✉️ Email:" Margin="5" VerticalAlignment="Center" Foreground="#3949AB"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding NguoiDungDangChon.Email}" Margin="5"/>
+
+                    <!-- SĐT -->
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="📱 Số điện thoại:" Margin="5" VerticalAlignment="Center" Foreground="#00897B"/>
+                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding NguoiDungDangChon.SoDienThoai}" Margin="5"/>
+
+                    <!-- Địa chỉ -->
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="📍 Địa chỉ:" Margin="5" VerticalAlignment="Center" Foreground="#6D4C41"/>
+                    <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding NguoiDungDangChon.DiaChi}" Margin="5"/>
+
+                    <!-- Giới tính -->
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="⚧️ Giới tính:" Margin="5" VerticalAlignment="Center" Foreground="#F57C00"/>
+                    <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="5">
+                        <RadioButton Content="Nam"
+                         GroupName="GioiTinh"
+                         IsChecked="{Binding NguoiDungDangChon.GioiTinh, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Nam}" 
+                         Margin="0 0 10 0"/>
+                        <RadioButton Content="Nữ"
+                         GroupName="GioiTinh"
+                         IsChecked="{Binding NguoiDungDangChon.GioiTinh, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Nữ}" 
+                         Margin="0 0 10 0"/>
+                    </StackPanel>
+
+                    <!-- Ngày sinh -->
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="🎂 Ngày sinh:" Margin="5" VerticalAlignment="Center" Foreground="#D81B60"/>
+                    <DatePicker Grid.Row="5" Grid.Column="1"
+                    SelectedDate="{Binding NguoiDungDangChon.NgaySinh}"
+                    DisplayDateEnd="{Binding MaxDate, Mode=OneWay}"
+                    Margin="5"/>
+
+                    <!-- Phòng ban -->
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="🏢 Phòng ban:" Margin="5" VerticalAlignment="Center" Foreground="#1E88E5"/>
+                    <ComboBox Grid.Row="6" Grid.Column="1"
+                  ItemsSource="{Binding DanhSachPhongBan}"
+                  DisplayMemberPath="TenPhongBan"
+                  SelectedItem="{Binding NguoiDungDangChon.MaPhongBanNavigation}"
+                  Margin="5"/>
+
+                    <!-- Vai trò -->
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="🎖️ Vai trò:" Margin="5" VerticalAlignment="Center" Foreground="#7B1FA2"/>
+                    <ComboBox Grid.Row="7" Grid.Column="1"
+                  ItemsSource="{Binding DanhSachVaiTro}"
+                  DisplayMemberPath="TenVaiTro"
+                  SelectedItem="{Binding NguoiDungDangChon.VaiTro}"
+                  Margin="5"/>
+
+                    <!-- Nút Lưu -->
+                    <Button Grid.Row="8" Grid.ColumnSpan="2"
+                Content="💾 Lưu thay đổi"
+                Command="{Binding SuaNguoiDungCommand}"
+                Margin="5 20 5 5"
+                Height="42"
+                FontWeight="Bold"
+                Cursor="Hand">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#43A047" Offset="0.0"/>
+                                <GradientStop Color="#2E7D32" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                        <Button.Foreground>White</Button.Foreground>
+                        <Button.Effect>
+                            <DropShadowEffect BlurRadius="8" ShadowDepth="2" Color="#A5D6A7"/>
+                        </Button.Effect>
+                    </Button>
+
+                    <!-- Nút Đóng -->
+                    <Button Grid.Row="9" Grid.ColumnSpan="2"
+                Content="❌ Đóng"
+                Click="btnClose_Click"
+                Margin="5"
+                Height="36"
+                FontWeight="SemiBold"
+                Cursor="Hand">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#E53935" Offset="0.0"/>
+                                <GradientStop Color="#B71C1C" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                        <Button.Foreground>White</Button.Foreground>
+                        <Button.Effect>
+                            <DropShadowEffect BlurRadius="8" ShadowDepth="2" Color="#EF9A9A"/>
+                        </Button.Effect>
+                    </Button>
+
+                </Grid>
+            </Border>
+        </Grid>
+
+    </Grid>
+</Window>
